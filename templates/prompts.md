@@ -61,36 +61,6 @@ HAND CORRECTNESS — critical: the visible hand must be anatomically correct: ex
 2. **让手离镜头远一点**：`held slightly away from the camera`，指头有空间就不会糊成一团。
 3. **一次多出几张让用户挑**。手是概率问题，重抽比重写提示词快。
 
-### 可见手数量锁定（自拍镜头必写）
-
-**自拍视频里可见的手有几只，是首帧定死的契约，不能中途多出一只。**
-
-自拍是手机举在手里拍的，**举手机的那只手臂全程在画外**，所以画面里最多只能有**一只**自由手。首帧只有一只手，模型却可能在第 2–3 秒凭空多造一只——最典型的是一只手抓着产品，另一只手从画面边缘伸进来抚产品。这只手往往没有连着手臂，一眼就是穿帮。
-
-**三个必须做的动作：**
-
-**① 视频提示词里写死手数量。** 把下面这段加进视频提示词，位置放在动作描述之后：
-
-```
-ONE-HAND LOCK — absolutely critical for this entire video: EXACTLY ONE hand is visible from the first second to the last. It is the single hand that grips the top edge of the product, and it stays the only hand on screen for the whole take. Her other arm is completely out of frame at all times, because it is holding the phone she is filming with. No second hand ever enters the frame from the left edge, the right edge or the bottom. No hand appears on the table. No hands appear in the blurred background. No detached or floating hand without an arm. No duplicate of the gripping hand.
-```
-
-可见手是两只的场合，把 `ONE-HAND LOCK` 换成 `TWO-HAND LOCK`，并写明两只手各自在做什么。
-
-**② 把每个动作绑定到具体那只手。** 动作词必须带上归属：
-
-| 写法 | 结果 |
-|---|---|
-| `then gently runs her fingers down the hair` | ❌ "her fingers" 无归属，模型会**另造一只手**来执行 |
-| `the fingers of that same gripping hand slide down the hair` | ✅ 明确是同一只手 |
-| `she tilts the wig toward the lens with that one gripping hand` | ✅ 只动一只手就能完成的动作用它 |
-
-**③ 删掉会反向暗示的措辞。** `no sudden hand disappearing or popping into existence` 这类句子，等于告诉模型「手会凭空出现」，反而把它往这个方向引。要约束就正面写：`the same one hand stays on screen throughout, moving as one continuous gesture`。
-
-**④ 动作尽量设计成一只手能完成的。** 举起 → 倾斜 → 旋转角度 → 稳住，都是一只手的事；「一手举产品、一手抚摸」是两只手的事，在自拍镜头里天然违规。想表达"手指顺发丝捋下来"的质感，优先用**倾斜角度让光扫过发丝**来替代。
-
-**审片时的对应检查项**：逐帧数手。数量与首帧不一致（哪怕多出来的那只解剖完全正确）就是穿帮，必须退回重做。
-
 ### 商品参考图带假人脸时，在提示词里隔离
 
 商品图如果是假人模特头戴着的，模型会把假人的脸一起搬进结果（产品上会长出一张脸）。
@@ -147,10 +117,10 @@ Candid handheld smartphone photo, real UGC look. <画面内容和构图>. <如�
 ## A-roll 视频（人物说话）
 
 ```
-Vertical 9:16 candid iPhone front-camera selfie video starting exactly from the first frame, <在同一个 场景>. Keep the same person as in the first reference image: identical face, eye color, eyebrows, hair, and outfit. HAND COUNT LOCK: exactly <N> hand(s) visible for the entire video — <N=1 时写：only the one hand that is already visible in the first frame; the other arm stays completely out of frame because it is holding the phone>, no second hand enters the frame, no detached or floating hand. <动作：在说到哪句话时做什么，写具体，动作绑定到那只可见的手>. <如果有产品：PRODUCT LOCK: The <产品外观，形状、颜色、包装文字> keeps the exact same size, colors, and crisp un-mirrored text the whole time, no morphing.> <She/He> talks fast, energetic rapid-fire delivery, zero pauses between sentences, lively natural expressions and conversational emphasis. <She/He> keeps <her/his> eyes on the lens, lips perfectly synced. <She/He> speaks with a natural <口音，比如 upbeat young California American> accent; <American, absolutely not British>. The video is about <N> seconds long. Say only the words in quotes. No music, no captions, no on-screen text, natural room ambience. <She/He> says, clearly and completely: "<这段台词原文>"
+Vertical 9:16 candid iPhone front-camera selfie video starting exactly from the first frame, <在同一个 场景>. Keep the same person as in the first reference image: identical face, eye color, eyebrows, hair, and outfit. <动作：在说到哪句话时做什么，写具体>. <如果有产品：PRODUCT LOCK: The <产品外观，形状、颜色、包装文字> keeps the exact same size, colors, and crisp un-mirrored text the whole time, no morphing.> <She/He> talks fast, energetic rapid-fire delivery, zero pauses between sentences, lively natural expressions and conversational emphasis. <She/He> keeps <her/his> eyes on the lens, lips perfectly synced. <She/He> speaks with a natural <口音，比如 upbeat young California American> accent; <American, absolutely not British>. The video is about <N> seconds long. Say only the words in quotes. No music, no captions, no on-screen text, natural room ambience. <She/He> says, clearly and completely: "<这段台词原文>"
 ```
 
-例（剪开冲饮条那段）：`While speaking the first sentence, that same visible hand cleanly closes the kitchen scissors to snip the top seal strip off the slim stick packet; the strip drops away naturally, then she lowers the scissors out of frame with the same hand and holds up the open packet while keeping it raised as she talks.`
+例（剪开冲饮条那段）：`While speaking the first sentence, she cleanly closes the kitchen scissors to snip the top seal strip off the slim stick packet; the strip drops away naturally, then she lowers the scissors out of frame and holds up the open packet while gesturing with her free hand as she keeps talking.`
 
 语气可以换：不想要快语速的，把快语速那句换成 `calm, warm, natural conversational pace`。
 
