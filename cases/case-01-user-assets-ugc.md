@@ -92,10 +92,12 @@ python scripts/gen_video.py jobs_tvc01.json clips/ --estimate
     "resolution": "480p",
     "ratio": "9:16",
     "generate_audio": true,
-    "first_frame": "frames/TVC01_firstframe.png"
+    "first_frame": "frames/TVC01_first.png"
   }
 ]
 ```
+
+完整文件见 [`../templates/prompts/TVC01_jobs_example.json`](../templates/prompts/TVC01_jobs_example.json)。
 
 单首帧模式，只有 `first_frame`，没有 `references`。
 

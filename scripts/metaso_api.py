@@ -1,5 +1,6 @@
 """秘塔开放平台 API 客户端 + 命令行工具（视频主线 MiniMax-H3 / HappyWan，
-生图走即梦 Seedream，本文件里 image_generation 备用）。只用 Python 标准库。
+生图走 apiz GPT Image 2.6 Flare 或即梦 Seedream，本文件里 image_generation 备用）。
+只用 Python 标准库。
 
 命令行：
   python scripts/metaso_api.py models                   # 当前账号可用模型
@@ -17,8 +18,8 @@
 ⚠️ 扣钱的接口只有四个：video_generation / h3_context_ir / video_regeneration /
    image_generation。其余（models / balance / prices / tasks / transactions /
    task / usage / estimate / cancel）全部免费。
-   **想确认某个模型能不能用，用 models / tasks / estimate 这类免费命令，不要
-   提交生成任务去「试一下」——seedance-2.5 一条 4 秒 720p 就是 1042.88 积分。**
+   确认某个模型能不能用，用 models / tasks / estimate 这类免费命令；
+   要提交生成任务，先报绝对金额并得到用户确认。
 
 库里给其他脚本用的接口：
   create_video / get_video_task / poll_video / download_video / tail_frame_url

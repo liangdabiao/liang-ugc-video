@@ -40,20 +40,19 @@
     ]
   },
   {
-    "id": "HW01",
+    "id": "TVC01",
     "model": "happywan",
-    "prompt_file": "prompts/HW01_video.txt",
+    "prompt_file": "prompts/TVC01_video.txt",
     "duration": 6,
     "resolution": "480p",
     "ratio": "9:16",
     "generate_audio": true,
-    "generate_tail_frame": true,
-    "first_frame": "frames/HW01.png"
+    "first_frame": "frames/TVC01_firstframe.png"
   },
   {
-    "id": "HW02",
+    "id": "TVC02",
     "model": "happywan",
-    "prompt_file": "prompts/HW02_video.txt",
+    "prompt_file": "prompts/TVC02_video.txt",
     "duration": 8,
     "resolution": "480p",
     "ratio": "9:16",
