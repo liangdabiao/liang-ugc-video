@@ -94,3 +94,35 @@ Continue seamlessly from the first frame: the action from the previous shot carr
 ```
 
 同时 `references` 里一定要带上母图，否则人脸会漂。
+
+## 首尾帧串联（展示过程，i2va）
+
+首帧 = 状态 A，尾帧 = 状态 B，模型自己演中间过程。**提示词必须写完整的连续动作链**，只给两张图模型会硬切。
+
+```
+Vertical 9:16 candid iPhone front-camera selfie video, one continuous take. The same <人物描述>, in the same <场景与服装>, wearing the same <商品>. The video starts with <状态 A 的画面>, and ends with <状态 B 的画面>.
+
+The whole video is one continuous action: <动作 1>, <动作 2>, <动作 3>, <动作 4>. Then <收尾动作>.
+
+Her face stays the same person throughout — <写死外貌：脸型、肤色、唇形、眉形、瞳色>. Her expression shifts naturally with the action: <起始表情>, <中间表情>, <结束表情>.
+
+CRITICAL — her hands must stay anatomically correct for the entire video: exactly five clearly separated fingers on each hand, natural finger lengths and joints, thumb on the correct side, no fused or merged fingers, no extra fingers, no hand passing through the <物体>, and no sudden hand disappearing or popping into existence. The hands move continuously and smoothly with the action, never teleporting between poses.
+
+She speaks while <动作>, lips perfectly synced to the words, in a fast excited American accent:
+"<台词>"
+
+Locked-off static camera, no zoom, no camera movement, consistent natural <光线> throughout. No captions, no on-screen text, no background music.
+```
+
+**实测样例（假发戴上）**：
+
+```
+The whole video is one continuous action: she lifts the black curly wig up from beside her face, swings it over the top of her head, pulls it down onto her scalp with both hands, then presses and smooths the front hairline with her fingertips so the lace melts into her own hairline. She pats and fluffs the curls on both sides, then lowers her hands out of frame. The wig ends up worn properly, dense black curls falling past her shoulders, a natural middle part, and a clean believable hairline that looks like her own scalp — no band, no strip of fabric, no visible edge.
+```
+
+**四个容易漏的点**：
+
+1. **动作链要写到 3–5 步**，每步都是具体动词（举起 / 甩过头顶 / 拉下来 / 抹发际线 / 拨卷发）。只写一个动作，模型会把其余全跳过去。
+2. **手部解剖整段都要约束**——过程镜头里手出现得多，畸形概率比静态首帧高得多。
+3. **首尾帧两张都要审**，尾帧的手也一样查 5 指。
+4. **HappyWan 走这个模式不能传 `references`**（首尾帧与参考素材互斥），人物一致性靠尾帧由首帧 i2i 派生 + 提示词写死外貌。

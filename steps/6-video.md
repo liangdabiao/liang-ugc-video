@@ -139,6 +139,60 @@ python <skill>/scripts/review_sheet.py clips clips/ --master ref/master.png --pr
 
 风险：**人脸会漂**。所以用尾帧时，必须同时把母图放进 `references` 当 `reference_image`，让模型再锚一次身份；连续串联不要超过 3 段，超过就回到母图重新派生首帧。
 
+## 7. 首尾帧串联：展示「过程」的正解
+
+用户想展示一个**变化过程**（把假发戴上、拆开包装、倒进杯里、试穿前后）时，**不要只给一张「结果态」的图当首帧**。正确做法是首尾帧各给一张，让模型自己演中间的过程：
+
+```json
+{
+  "id": "HW02",
+  "model": "happywan",
+  "prompt_file": "prompts/HW02_video.txt",
+  "duration": 8,
+  "resolution": "480p",
+  "ratio": "9:16",
+  "generate_audio": true,
+  "first_frame": "frames/state_before.png",
+  "last_frame": "frames/state_after.png"
+}
+```
+
+| | 状态 A（首帧） | 状态 B（尾帧） |
+|---|---|---|
+| 例 1 | 手拿假发 | 假发戴在头上 |
+| 例 2 | 包装完整 | 已拆开、内容物露出 |
+| 例 3 | 空杯 | 倒满、冒气泡 |
+
+**为什么必须这样**：只给「结果态」当首帧，模型只能演一个静止的产品展示镜头，展示不出过程——用户要的是「戴上」这个动作本身。
+
+**两张图的要求**：
+
+- **同一人物、同一服装、同一场景**，只有关键状态不同。否则模型会把它理解成「换了个场景」，中间硬切。
+- **尺寸和宽高比完全一致**（两张都 1080×1920 才能用）。
+- **两张都要审核过再提交**，尾帧的手也一样要查 5 指。
+- 尾帧可以用 `i2i` 从首帧派生（传首帧当参考图），这样身份、衣服、场景、光线天然锁死。
+
+**提示词要写清中间的连续动作**，这是关键——只写首尾两张图，模型可能硬切或飘过去：
+
+```
+The whole video is one continuous action: she lifts the wig up from beside her face,
+swings it over the top of her head, pulls it down onto her scalp with both hands,
+then presses and smooths the front hairline with her fingertips. ...
+```
+
+**两个模型的差异**：
+
+| | MiniMax-H3 | HappyWan |
+|---|---|---|
+| 首帧 + 尾帧 | 支持 | 支持（文档明确「单独尾帧」） |
+| 首尾帧 + 参考图混用 | 支持 | **不支持**（二选一，脚本会直接拦下报错） |
+| 首尾帧固定比例 | — | 支持（`ratio` 可指定固定比例） |
+
+用 HappyWan 走首尾帧时，**母图不能再当 `reference_image` 传**，人物一致性要靠：首尾帧两张都从同一张母图 `i2i` 派生 + 提示词里写死人物外貌描述。
+
+**审片时多看一条**：首帧和尾帧都要能对上——第一格该是状态 A，最后一格该是状态 B，中间是**渐变的过程**而不是硬切。
+
+
 ## 改提示词的经验
 
 - **别写负面情绪词**：想要嫌弃的表情，不要写 crying、disgusted frown、nose-scrunch 这种词，模型看到反而容易演成快哭的样子。改成正向的、放松的描述，比如 brief lip-press, quiet head-shake, relaxed forehead。

@@ -16,15 +16,28 @@
 </p>
 
 <p align="center">
-  <img src="examples/HW01_happywan_wig_18frames.jpg" width="820" alt="HappyWan 生成的 18 帧">
-  <br><sub>HappyWan 480p / 9:16 / 6 秒 / 原生音画同步 —— 18 帧全程同脸同衣同产品</sub>
+  <img src="examples/HW02_happywan_put_on_wig_16frames.jpg" width="900" alt="首尾帧串联：手拿假发到戴上假发">
+  <br><sub>首尾帧串联（i2va）—— 手拿假发 → 戴上假发，8 秒演完整过程，16 帧同脸同衣同景</sub>
 </p>
 
 ---
 
 ## 快速看效果
 
-### 成片 1：HappyWan 夸张表演版（带货口播）
+### 成片 1：首尾帧串联——展示「把假发戴上」的过程
+
+<div align="center">
+  <img src="examples/HW02_lastframe_vs_tail.jpg" width="720" alt="成片末帧与尾帧原图对比">
+  <br><sub>左：成片末帧　右：尾帧原图。几乎逐像素对齐——首尾帧串联精准命中</sub>
+</div>
+
+🎬 **成片** → [`examples/HW02_happywan_put_on_wig.mp4`](examples/HW02_happywan_put_on_wig.mp4) · 480p / 9:16 / 8.0 秒 / 带音轨 / **481 KB**
+
+台词（音频转录）：`Okay. Watch this. Boom. Hairline? What hairline?`
+
+> **这一版的意义**：用户想看的是「戴上」这个动作本身，不是结果。所以首帧给「手拿假发」，尾帧给「已经戴上」，中间的连续动作由模型自己演。只给一张结果态首帧，模型只能演静态产品展示。
+
+### 成片 2：HappyWan 夸张表演版（带货口播）
 
 <div align="center">
   <img src="examples/HW01_happywan_wig_sheet.jpg" width="860" alt="HappyWan 审片图">
@@ -35,7 +48,7 @@
 
 台词（音频转录）：`Stop girl, your hairline is going.`
 
-### 成片 2：H3 完整链路（即梦生图 → H3 视频）
+### 成片 3：H3 完整链路（即梦生图 → H3 视频）
 
 <div align="center">
   <img src="examples/E2E_A01_18frames.jpg" width="700" alt="H3 18 帧">
@@ -44,7 +57,7 @@
 
 🎬 **成片** → [`examples/E2E_A01_jimeng_to_h3.mp4`](examples/E2E_A01_jimeng_to_h3.mp4) · 480p / 9:16 / 4.5 秒 / 带音轨 / **183 KB**
 
-> 仓库里所有视频都压到了 270 KB 以内，可以直接在 GitHub 上预览，不会撑爆仓库体积。压缩脚本见 `scripts/compress.py`。
+> 仓库里所有视频都压到了 500 KB 以内，可以直接在 GitHub 上预览，不会撑爆仓库体积。压缩脚本见 `scripts/compress.py`。
 
 ---
 
@@ -54,6 +67,7 @@
 |---|---|
 | **原生音画同步** | MiniMax-H3 直接生成台词和口型，不用另外配音、对嘴型 |
 | **首尾帧 + 参考图混用** | 母图、产品图、首帧、尾帧可以一起传，角色和产品都锁得住 |
+| **首尾帧串联展示过程** | 想看「戴上」「拆开」「倒入」这类**过程**而不是结果时，状态 A 当首帧、状态 B 当尾帧，模型自己演中间动作 |
 | **双视频模型** | 同一个 jobs 文件改 `model` 就能切 MiniMax-H3（便宜、稳定）或 HappyWan（表情夸张、可到 45 秒、可喂 70 个参考素材） |
 | **Context IR** | 独立的提示词增强接口，先审扩写后的分镜描述再生成（8.74 积分/次） |
 | **尾帧串联** | 上一段的尾帧直接当下一段的首帧，动作接得上 |
@@ -145,7 +159,7 @@ METASO_BASE_URL=https://metaso.cn
 
 ## 案例
 
-三个真实跑通的案例，参数、命令、产物、复盘全都写在里面。踩坑的部分照实写。
+四个真实跑通的案例，参数、命令、产物、复盘全都写在里面。踩坑的部分照实写。
 
 ### 案例 1：假发带货（HappyWan 夸张表演版）
 
@@ -205,6 +219,33 @@ camera so the fingers are in focus and readable.
 
 👉 [完整案例：case-03-context-ir-cloth-switch.md](cases/case-03-context-ir-cloth-switch.md)
 
+### 案例 4：首尾帧串联——展示「把假发戴上」的过程
+
+<div align="center">
+  <img src="examples/HW02_happywan_put_on_wig_16frames.jpg" width="900" alt="首尾帧串联 16 帧">
+  <br><sub>举起假发 → 甩过头顶 → 拉下来 → 抹发际线 → 拨卷发 → 手出画，全程连续渐变无硬切</sub>
+</div>
+
+**这一版来自用户的一个关键纠正**：
+
+> 「首帧不应该是马上带上假发了，首帧应该就是手拿着假发那个，尾帧才是带上假发，因为我想展示的是这个带上的过程」
+
+**「展示过程」和「展示结果」是两种需求**。只给结果态首帧，模型只能演一个静态的产品展示镜头——展示不出「戴上」这个动作本身。
+
+正确做法：**首帧 = 状态 A，尾帧 = 状态 B**，中间的连续动作靠提示词描述：
+
+```
+The whole video is one continuous action: she lifts the black curly wig up from beside
+her face, swings it over the top of her head, pulls it down onto her scalp with both
+hands, then presses and smooths the front hairline with her fingertips...
+```
+
+**尾帧怎么来的**：用首帧当参考图做即梦 `i2i` 派生——这样身份、服装、场景、光线天然锁死，尺寸也能对齐。
+
+**HappyWan 的硬约束**：首尾帧与参考图互斥，所以这条任务**没有** `references` 字段。人物一致性靠「尾帧由首帧派生」+「提示词写死人物外貌」兜住。脚本已加拦截，同时带首尾帧和参考图会直接报错，不会白提交。
+
+👉 [完整案例：case-04-first-last-frame-process.md](cases/case-04-first-last-frame-process.md)
+
 ---
 
 ## 成本
@@ -234,6 +275,8 @@ Context IR 每次 8.74 积分；参考图前 5 张不收费，第 6 张起 4.37/
 | 价格（480p） | 6.8 积分/秒 | 26.2 积分/秒 |
 
 **生图**：即梦 Seedream 5.5 约 4 积分/张，`1.5K` 免费档就够用。
+
+**首尾帧串联（i2va）实测**：HappyWan 480p 8 秒 = 209.84 积分（26.23 积分/秒），带音轨。演完整过程要比静态展示多给 3–4 秒。
 
 **成本策略**：试错阶段用 480p（约 6.8 积分/秒），审片通过后直出 2K（约 17 积分/秒）。单段别超 15 秒，超过整条价格翻倍。
 
@@ -277,12 +320,13 @@ liang-ugc-video/
     jobs.example.json         批量任务文件示例
   references/
     metaso-api.md             秘塔开放平台完整 API 规范（已脱敏，无真实 Key）
-  cases/                      三个真实跑通的案例，含参数、命令、复盘
+  cases/                      四个真实跑通的案例，含参数、命令、复盘
     README.md
     case-01-happywan-wig.md
     case-02-jimeng-to-h3.md
     case-03-context-ir-cloth-switch.md
-  examples/                   样例产物（视频已压到 270 KB 以内）
+    case-04-first-last-frame-process.md
+  examples/                   样例产物（视频已压到 500 KB 以内）
   scripts/
     metaso_api.py             秘塔平台 API 客户端兼命令行：模型/余额/价格/任务/预估/2K 升级/Context IR
     gen_image_jimeng.py       即梦 Seedream 5.5 生图（t2i 文生图 / i2i 多图参考）
@@ -316,7 +360,10 @@ liang-ugc-video/
 - **视频走秘塔，不走即梦。** 即梦的 Seedance 2.5 报价 80 积分/条（720p 4 秒），H3 同样时长只要 27 积分还自带音画同步。
 - 秘塔自带的 `MiniMax-H3-Image` 生图接口需要商务单独开通，未开通返回 `402 image_trial_exhausted`，别反复重试——用即梦。
 - **HappyWan 的首尾帧不能和参考图混用**，二选一；且不支持 Context IR、fast_mode、2K 升级。
+- **用户说想看「过程」就用首尾帧，别只给结果态首帧。** 状态 A 当首帧、状态 B 当尾帧，提示词里写完整的连续动作链。
 
 ## License
 
 MIT
+
+感谢 https://linux.do 社区支持

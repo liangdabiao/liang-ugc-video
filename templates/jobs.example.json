@@ -49,5 +49,16 @@
     "generate_audio": true,
     "generate_tail_frame": true,
     "first_frame": "frames/HW01.png"
+  },
+  {
+    "id": "HW02",
+    "model": "happywan",
+    "prompt_file": "prompts/HW02_video.txt",
+    "duration": 8,
+    "resolution": "480p",
+    "ratio": "9:16",
+    "generate_audio": true,
+    "first_frame": "frames/state_before.png",
+    "last_frame": "frames/state_after.png"
   }
 ]

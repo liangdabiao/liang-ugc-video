@@ -80,6 +80,12 @@ def job_payload(job, args):
         #   - 不支持 fast_mode、Context IR、视频再生成
         #   - 音频开关在 model_parameters.generate_audio，不在顶层
         #   - 时长 2-45 整数秒，无自动时长
+        #   - 首尾帧与参考素材互斥：用了首帧/尾帧就不能再传 references
+        if (job.get("first_frame") or job.get("last_frame")) and job.get("references"):
+            raise SystemExit(
+                f"{job.get('id')}：HappyWan 不支持首尾帧与参考素材混用。"
+                "要么只用首帧+尾帧（把母图/人设写进提示词），要么只用参考图（去掉首帧尾帧）。"
+            )
         payload = {
             "model": "happywan",
             "content": content,
@@ -199,7 +205,9 @@ def main():
             payload, duration, resolution = job_payload(job, args)
             data = estimate(
                 model=payload["model"], resolution=resolution, output_seconds=duration,
-                image_count=len(job.get("references") or []) + (1 if job.get("first_frame") else 0),
+                image_count=(len(job.get("references") or [])
+                            + (1 if job.get("first_frame") else 0)
+                            + (1 if job.get("last_frame") else 0)),
                 fast_mode=payload.get("fast_mode", False),
                 context_ir=payload.get("context_ir_enabled", False),
             ).get("data", {})
