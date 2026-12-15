@@ -61,7 +61,19 @@ python <skill>/scripts/gen_image_jimeng.py \
 
 让用户准备一张白底图，或者包装文字清楚的照片，存成 `ref/product.png`。包装正反面都重要的，两面都要。检查：文字清楚、没有镜像、颜色准确。
 
-**商品图里有假人模特头的话，先做一张去掉人脸的干净版本再当参考。** 否则模型会把假人的脸一起搬进结果（产品上会长出一张脸）。用 apiz 的编辑能力处理：
+**商品图里有假人模特头的话，在第 5 步的 i2i 提示词里把假人脸隔离开**，不用先修图。否则模型会把假人的脸一起搬进结果（产品上会长出一张脸）。写法：
+
+```
+Use <Picture 2> as the product she is holding. IMPORTANT — <Picture 2> shows the
+product displayed on a mannequin head. Use <Picture 2> ONLY for the product itself:
+the identical color, the identical texture, the identical size and proportions. The
+product must be a COMPLETELY EMPTY <品类> with NO mannequin head, NO mannequin face,
+NO face of any kind anywhere on or inside it — only <只保留的部分> visible.
+```
+
+结尾补一句 `No mannequin head. No face on the product. No face on any object.`
+
+提示词隔离失败时，再用 apiz 的编辑能力做一张去掉人脸的干净版本：
 
 ```bash
 python <skill>/scripts/gen_image_apiz.py \

@@ -35,7 +35,9 @@ UGC（User Generated Content）就是普通人在手机上随手拍的那种内�
 
 ## 长什么样
 
-🎬 **[`examples/TVC01.mp4`](examples/TVC01.mp4)** · 480p / 9:16 / 6.04 秒 / 带音轨 / 397 KB
+### 案例 1：展示自己戴假发的效果
+
+🎬 **[`examples/TVC01.mp4`](examples/TVC01.mp4)** · 480p / 9:16 / 6.04 秒 / 带音轨 / 388 KB
 
 <p align="center">
   <img src="examples/TVC01_grid12.jpg" width="900" alt="成片 12 帧">
@@ -44,15 +46,38 @@ UGC（User Generated Content）就是普通人在手机上随手拍的那种内�
 
 台词：`Okay, look at these curls. I cannot stop touching them. Link in my bio.`
 
-<p align="center"><img src="examples/TVC01_firstframe.jpg" width="260" alt="首帧">
+<p align="center"><img src="examples/TVC01_firstframe.jpg" width="240" alt="首帧">
   <sub>首帧</sub>
 </p>
 
-<p align="center"><img src="examples/TVC01_hands.png" width="260" alt="手部核验">
+<p align="center"><img src="examples/TVC01_hands.png" width="240" alt="手部核验">
   <sub>手部放大核验</sub>
 </p>
 
-完整链路见 [`cases/case-01-user-assets-ugc.md`](cases/case-01-user-assets-ugc.md)。
+### 案例 2：像直播间一样把商品拿在手里讲
+
+🎬 **[`examples/TVC02.mp4`](examples/TVC02.mp4)** · 480p / 9:16 / 6.04 秒 / 带音轨 / 316 KB
+
+<p align="center">
+  <img src="examples/TVC02_grid12.jpg" width="900" alt="成片 12 帧">
+  <br><sub>头上戴一顶同款，手里举一顶空发套对着镜头讲；内衬朝镜头，全程无假人脸</sub>
+</p>
+
+台词：`Okay look at this wig — look at these waves, they are so natural. I am literally wearing it right now. Link in my bio.`
+
+<p align="center"><img src="examples/TVC02_firstframe.jpg" width="240" alt="首帧">
+  <sub>首帧</sub>
+</p>
+
+<p align="center"><img src="examples/TVC02_hand_right.png" width="240" alt="右手核验">
+  <sub>右手（举假发）</sub>
+</p>
+
+<p align="center"><img src="examples/TVC02_hand_left.png" width="240" alt="左手核验">
+  <sub>左手（抚发丝）</sub>
+</p>
+
+完整链路见 [`cases/case-01-user-assets-ugc.md`](cases/case-01-user-assets-ugc.md) 和 [`cases/case-02-live-commerce-product-pitch.md`](cases/case-02-live-commerce-product-pitch.md)。
 
 ---
 
@@ -76,6 +101,24 @@ UGC（User Generated Content）就是普通人在手机上随手拍的那种内�
 - **音画同步是模型原生能力。** 台词、口型、语气、环境声一次生成，不用后期配音再对嘴型。
 - **提示词用英文写。** 英文提示词出的人脸更"普通人随手拍"，中文提示词出的人脸偏精致、像模特。
 - **每段 6–8 秒，多段拼接。** 长镜头容易露馅，分段做反而更像随手连拍。
+
+### 商品图带假人脸怎么办
+
+商品图如果是**假人模特头戴着**拍的，模型会把假人的脸一起搬进结果——产品上会长出一张脸。
+
+**不用先修图，在 i2i 提示词里三段隔离就够：**
+
+```
+Use <Picture 2> as the product she is holding. IMPORTANT — <Picture 2> shows the
+product displayed on a mannequin head. Use <Picture 2> ONLY for the product itself:
+the identical color, the identical texture, the identical size and proportions. The
+product must be a COMPLETELY EMPTY <品类> with NO mannequin head, NO mannequin face,
+NO face of any kind anywhere on or inside it — only <只保留的部分> visible.
+```
+
+结尾再补一句 `No mannequin head. No face on the product. No face on any object.`
+
+案例 2 用的就是这个写法，一张图直出，没多花积分修图。
 
 ---
 
@@ -235,7 +278,7 @@ Context IR 8.74 积分/次；参考图前 5 张不收费，第 6 张起 4.37/张
 
 **生图**：apiz `gpt-image-2.6-flare` 约 30 积分/张；即梦 Seedream 5.5 约 4 积分/张。
 
-**实测一条完整片**：apiz 生图 2 张（60）+ HappyWan 480p 6 秒（157.38）≈ **217 积分 ≈ ¥1.49**。
+**实测一条完整片**：apiz 生图 2 张（60）+ HappyWan 480p 6 秒（157.38）≈ **217 积分 ≈ ¥1.49**。只生 1 张首帧的片子约 187 积分 ≈ ¥1.29。
 
 **策略**：试错阶段用 480p，审片通过后直出 2K。单段别超 15 秒，超过整条价格翻倍。
 
@@ -267,9 +310,11 @@ liang-ugc-video/
     image-backends.md         生图通道（apiz / 即梦）参数与调用
     metaso-api.md             秘塔开放平台完整 API 规范（已脱敏）
   cases/                      真实跑通的案例
-    case-01-user-assets-ugc.md
+    case-01-user-assets-ugc.md            展示自己戴假发的效果
+    case-02-live-commerce-product-pitch.md  举着商品讲（直播式）
   examples/                   样例产物
     TVC01.mp4 / TVC01_firstframe.jpg / TVC01_grid12.jpg / TVC01_hands.png
+    TVC02.mp4 / TVC02_firstframe.jpg / TVC02_grid12.jpg / TVC02_hand_right.png / TVC02_hand_left.png
     workflow.png / principle.png
   scripts/
     metaso_api.py             秘塔平台客户端兼命令行

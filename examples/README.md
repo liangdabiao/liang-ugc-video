@@ -2,12 +2,17 @@
 
 | 文件 | 内容 | 体积 |
 |---|---|---|
-| `TVC01.mp4` | 用户自带人像 + 商品图 → 真人 UGC 口播带货（案例 1） | 397 KB |
+| `TVC01.mp4` | 用户自带人像 + 商品图 → 真人 UGC 口播带货（案例 1） | 388 KB |
 | `TVC01_firstframe.jpg` | 视频首帧（apiz gpt-image-2.6-flare i2i 产物） | 207 KB |
 | `TVC01_grid12.jpg` | 成片抽 12 帧网格 | 118 KB |
 | `TVC01_hands.png` | 手部放大核验图 | 396 KB |
-| `workflow.png` | 8 步流程图（README 用） | 92 KB |
-| `principle.png` | 工作原理图（README 用） | 103 KB |
+| `TVC02.mp4` | 同一批素材 → 举着商品讲的直播式口播（案例 2） | 316 KB |
+| `TVC02_firstframe.jpg` | 视频首帧（举着空发套，内衬朝镜头） | 214 KB |
+| `TVC02_grid12.jpg` | 成片抽 12 帧网格 | 115 KB |
+| `TVC02_hand_right.png` | 右手（举假发）放大核验图 | 435 KB |
+| `TVC02_hand_left.png` | 左手（抚发丝）放大核验图 | 478 KB |
+| `workflow.png` | 流程图（README 用） | 100 KB |
+| `principle.png` | 工作原理图（README 用） | 102 KB |
 
 视频已压到 400 KB 以内，可直接在 GitHub 上预览。压缩脚本：[`../scripts/compress.py`](../scripts/compress.py)。流程图与原理图由 [`../scripts/make_readme_figures.py`](../scripts/make_readme_figures.py) 生成（`python scripts/make_readme_figures.py`）。
 
@@ -31,3 +36,28 @@
 手部放大核验：五指分明、互不粘连、关节正常、无穿模。
 
 完整参数、命令与审片清单见 [`../cases/case-01-user-assets-ugc.md`](../cases/case-01-user-assets-ugc.md)。
+
+## `TVC02.mp4`
+
+同一批素材，换一种内容形态：她一手举起假发商品、像直播间一样对着镜头讲。头上戴一顶同款，手里举一顶空发套。
+
+链路：
+
+1. **生图** — apiz `gpt-image-2.6-flare`，两张参考图做 i2i，商品图里的假人脸在提示词里隔离掉，30 积分
+2. **视频** — HappyWan 单首帧，480p / 9:16 / 6 秒 / 带音轨，157.38 积分
+
+![12 帧网格](TVC02_grid12.jpg)
+
+12 帧同脸同装同景；手里的空发套全程深色蕾丝内衬朝镜头，无假人头、无脸；商品颜色、光泽、卷度、发长全程不变。
+
+台词：`Okay look at this wig — look at these waves, they are so natural. I am literally wearing it right now. Link in my bio.`
+
+![右手放大](TVC02_hand_right.png)
+
+右手（举起假发）放大核验：握姿自然，指节清晰，甲面完整，无多指粘连。
+
+![左手放大](TVC02_hand_left.png)
+
+左手（抚过发丝）放大核验：五指分明、关节正常、指尖轻贴发丝、无穿模。
+
+完整参数、命令与审片清单见 [`../cases/case-02-live-commerce-product-pitch.md`](../cases/case-02-live-commerce-product-pitch.md)。

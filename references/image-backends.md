@@ -82,7 +82,20 @@ apiz models info apiz/gpt-image-2.6-flare --json
 2. **写清唯一的关键变化**——这一张和母图到底差在哪。
 3. **写死手部状态和表情**——手在画面里就必须写清楚有几只手、在做什么、五指分明；表情写正向、放松的描述。
 
-**参考图里有假人的处理**：商品图如果是假人模特头戴着的，模型会把假人的脸一起搬进结果（产品上会长出一张脸）。用编辑指令先做一张去掉人脸的干净商品图再当参考：
+**参考图里有假人的处理（首选：提示词内隔离）**：商品图如果是假人模特头戴着的，模型会把假人的脸一起搬进结果（产品上会长出一张脸）。在 i2i 提示词里直接划定参考图的可用范围，不用先修图：
+
+```
+Use <Picture 2> as the product she is holding. IMPORTANT — <Picture 2> shows the
+product displayed on a mannequin head. Use <Picture 2> ONLY for the product itself:
+the identical color, the identical texture, the identical pattern, the identical
+size and proportions. The product must be a COMPLETELY EMPTY <品类> with NO mannequin
+head, NO mannequin face, NO face of any kind anywhere on or inside it — only
+<只保留的部分> visible.
+```
+
+结尾补一句 `No mannequin head. No face on the product. No face on any object.`
+
+备选（多花一次生图，仅在隔离失败时用）——先用编辑指令做一张干净商品图：
 
 ```
 Edit this product photo: remove the mannequin head and the mannequin's face
@@ -91,7 +104,7 @@ no neck, no shoulders, no chest, no background lettering, no watermark.
 What must remain is ONLY the wig itself: a single empty hairpiece ...
 ```
 
-**完整示例**见 [`../cases/case-01-user-assets-ugc.md`](../cases/case-01-user-assets-ugc.md) 和 [`../templates/prompts/TVC01_frame_example.txt`](../templates/prompts/TVC01_frame_example.txt)。
+**完整示例**见 [`../cases/case-01-user-assets-ugc.md`](../cases/case-01-user-assets-ugc.md)、[`../cases/case-02-live-commerce-product-pitch.md`](../cases/case-02-live-commerce-product-pitch.md) 和 [`../templates/prompts/TVC01_frame_example.txt`](../templates/prompts/TVC01_frame_example.txt)。
 
 ---
 

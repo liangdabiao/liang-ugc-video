@@ -96,7 +96,7 @@ no fused or merged fingers, no extra fingers, no hand passing through the hair
 
 **关键：母图和首帧都用 i2i（多图参考），不要用文生图硬凑。** 参考图顺序即提示词里的「第一张参考图」「第二张参考图」——第一张是母图（保脸），第二张是产品图（保款）。纯文生图出的首帧，换到视频里脸和衣服会漂。
 
-**参考图里有假人要注意。** 商品图如果是假人模特头戴着的，模型会把假人的脸一起搬进结果。**先做一张去掉人脸的干净商品图再当参考。**
+**参考图里有假人要注意。** 商品图如果是假人模特头戴着的，模型会把假人的脸一起搬进结果。**首选在 i2i 提示词里直接隔离**：`Use <Picture N> ONLY for the product itself` + `must be a COMPLETELY EMPTY ... with NO mannequin head, NO mannequin face` + 结尾 `No face on the product.`。三段一起写，不用先修图。详见 [`cases/case-02-live-commerce-product-pitch.md`](cases/case-02-live-commerce-product-pitch.md)。
 
 两个通道的完整参数、调用方式见 [`references/image-backends.md`](references/image-backends.md)。
 

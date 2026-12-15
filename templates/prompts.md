@@ -61,9 +61,34 @@ HAND CORRECTNESS — critical: the visible hand must be anatomically correct: ex
 2. **让手离镜头远一点**：`held slightly away from the camera`，指头有空间就不会糊成一团。
 3. **一次多出几张让用户挑**。手是概率问题，重抽比重写提示词快。
 
-### 商品参考图要先去掉人脸
+### 商品参考图带假人脸时，在提示词里隔离
 
-商品图如果是假人模特头戴着的，模型会把假人的脸一起搬进结果（产品上会长出一张脸）。**先做一张干净版本再当参考**：
+商品图如果是假人模特头戴着的，模型会把假人的脸一起搬进结果（产品上会长出一张脸）。
+
+**首选：在 i2i 提示词里直接隔离，不用先修图。** 三段一起写：
+
+```
+Use <Picture 2> as the product she is holding. IMPORTANT — <Picture 2> shows the
+product displayed on a mannequin head. Use <Picture 2> ONLY for the product itself:
+the identical <颜色>, the identical <材质与光泽>, the identical <纹理与图案>,
+the identical <尺寸与比例>. The product must be a COMPLETELY EMPTY <品类> with
+NO mannequin head, NO mannequin face, NO face of any kind anywhere on or inside
+it — only <只保留的部分> visible.
+```
+
+结尾再补一道否定约束：
+
+```
+No mannequin head. No face on the product. No face on any object.
+```
+
+| 要素 | 作用 |
+|---|---|
+| `Use <Picture N> ONLY for the product itself` | 划定参考图可用范围，只取商品本体 |
+| `must be a COMPLETELY EMPTY ... with NO mannequin head, NO mannequin face` | 正向声明结果状态 |
+| `No mannequin head. No face on the product.` | 结尾否定约束，兜底 |
+
+**备选：先用编辑指令做一张干净商品图再当参考**（多花一次生图，仅在提示词隔离失败时用）：
 
 ```
 Edit this product photo: remove the mannequin head and the mannequin's face completely.
@@ -72,6 +97,8 @@ no chest, no background lettering, no watermark. What must remain is ONLY the pr
 itself, shown against a plain background. The result must look like a standalone
 product photo, nothing more.
 ```
+
+完整示例见 [`../cases/case-02-live-commerce-product-pitch.md`](../cases/case-02-live-commerce-product-pitch.md)。
 
 ### 动作的后一张（参考图：前一张首帧）
 

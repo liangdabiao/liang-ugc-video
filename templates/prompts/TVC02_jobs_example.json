@@ -1,0 +1,12 @@
+[
+  {
+    "id": "TVC02",
+    "model": "happywan",
+    "prompt_file": "prompts/TVC02_video.txt",
+    "duration": 6,
+    "resolution": "480p",
+    "ratio": "9:16",
+    "generate_audio": true,
+    "first_frame": "frames/TVC02_first_916.png"
+  }
+]
