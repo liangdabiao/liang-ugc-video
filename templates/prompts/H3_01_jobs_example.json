@@ -1,0 +1,14 @@
+[
+  {
+    "id": "H3_01",
+    "model": "MiniMax-H3",
+    "prompt_file": "prompts/H3_video.txt",
+    "duration": 6,
+    "resolution": "480p",
+    "ratio": "9:16",
+    "context_ir_enabled": true,
+    "generate_audio": true,
+    "generate_tail_frame": false,
+    "first_frame": "frames/H3_first_v2.png"
+  }
+]

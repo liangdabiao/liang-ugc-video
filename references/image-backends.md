@@ -146,6 +146,27 @@ python scripts/gen_image_jimeng.py \
 
 ---
 
+## 通道三：小云雀 CLI（xyq）`Seedream 5.5`
+
+apiz 或即梦余额不足时的备用通道，模型同样是 Seedream 5.5，按积分计费（约 4 积分/张）。CLI 由 xyq skill 的 `scripts/ensure-cli.js` 定位，通常在 `C:/Program Files/nodejs/node_modules/@pippit-dev/cli/bin/pippit-tool-cli.exe`。
+
+```bash
+CLI="C:/Program Files/nodejs/node_modules/@pippit-dev/cli/bin/pippit-tool-cli.exe"
+"$CLI" get-credit-balance
+"$CLI" generate-image --prompt "$(cat prompts/A01_frame.txt)" \
+  --model "Seedream 5.5" \
+  --image ref/model.png --image ref/product.png \
+  --ratio 3 --resolution 1.5K --source workbuddy
+# 返回 thread-id / run-id 后异步轮询，结果自动下载
+"$CLI" query-result --thread-id "<thread>" --run-id "<run>" --download-dir frames/
+```
+
+- `--ratio 3` 即 9:16；`--resolution 1.5K`
+- 水印开关是账号级设置，不想留水印先 `"$CLI" watermark off`
+- 完整跑通示例见 [`../cases/case-03-salon-mannequin-h3.md`](../cases/case-03-salon-mannequin-h3.md)
+
+---
+
 ## 秘塔自带的生图接口不要用
 
 `MiniMax-H3-Image` 需要商务单独开通免费生图权限，未开通返回 `402 image_trial_exhausted`，反复重试只会白跑。用 apiz 或即梦。

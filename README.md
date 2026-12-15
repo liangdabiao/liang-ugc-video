@@ -77,7 +77,26 @@ UGC（User Generated Content）就是普通人在手机上随手拍的那种内�
   <sub>左手（抚发丝）</sub>
 </p>
 
-完整链路见 [`cases/case-01-user-assets-ugc.md`](cases/case-01-user-assets-ugc.md) 和 [`cases/case-02-live-commerce-product-pitch.md`](cases/case-02-live-commerce-product-pitch.md)。
+### 案例 3：发廊场景 + 真人大小假人头（MiniMax-H3）
+
+🎬 **[`examples/H3_01.mp4`](examples/H3_01.mp4)** · 480p / 9:16 / 6.59 秒 / 带音轨 / 253 KB
+
+<p align="center">
+  <img src="examples/H3_01_grid12.jpg" width="900" alt="成片 12 帧">
+  <br><sub>同一张模特脸换进发廊；假人头按真人大小立在支架上；右手搭发顶，左手顺发丝</sub>
+</p>
+
+台词：`Look at these waves — so natural! This is the exact wig on my mannequin head. Link in my bio.`
+
+<p align="center"><img src="examples/H3_01_firstframe.jpg" width="240" alt="首帧">
+  <sub>首帧（小云雀 Seedream 5.5）</sub>
+</p>
+
+<p align="center"><img src="examples/H3_01_hands.png" width="360" alt="双手核验">
+  <sub>双手核验：右手搭发顶，左手连前臂与袖口</sub>
+</p>
+
+完整链路见 [`cases/case-01-user-assets-ugc.md`](cases/case-01-user-assets-ugc.md)、[`cases/case-02-live-commerce-product-pitch.md`](cases/case-02-live-commerce-product-pitch.md) 和 [`cases/case-03-salon-mannequin-h3.md`](cases/case-03-salon-mannequin-h3.md)。
 
 ---
 
@@ -312,9 +331,11 @@ liang-ugc-video/
   cases/                      真实跑通的案例
     case-01-user-assets-ugc.md            展示自己戴假发的效果
     case-02-live-commerce-product-pitch.md  举着商品讲（直播式）
+    case-03-salon-mannequin-h3.md          发廊场景 + 真人大小假人头（H3 通道）
   examples/                   样例产物
     TVC01.mp4 / TVC01_firstframe.jpg / TVC01_grid12.jpg / TVC01_hands.png
     TVC02.mp4 / TVC02_firstframe.jpg / TVC02_grid12.jpg / TVC02_hand_right.png / TVC02_hand_left.png
+    H3_01.mp4 / H3_01_firstframe.jpg / H3_01_grid12.jpg / H3_01_hands.png
     workflow.png / principle.png
   scripts/
     metaso_api.py             秘塔平台客户端兼命令行
