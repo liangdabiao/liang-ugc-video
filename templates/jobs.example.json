@@ -1,0 +1,53 @@
+[
+  {
+    "id": "A01",
+    "prompt_file": "prompts/A01_video.txt",
+    "duration": 7,
+    "resolution": "768P",
+    "ratio": "9:16",
+    "fast_mode": false,
+    "context_ir_enabled": true,
+    "generate_audio": true,
+    "generate_tail_frame": true,
+    "first_frame": "frames/A01.jpg",
+    "references": [
+      {"path": "ref/master.png", "role": "reference_image"},
+      {"path": "ref/product.png", "role": "reference_image"}
+    ]
+  },
+  {
+    "id": "A02",
+    "prompt_file": "prompts/A02_video.txt",
+    "duration": 9,
+    "resolution": "768P",
+    "ratio": "9:16",
+    "generate_tail_frame": true,
+    "first_frame": "frames/A02.jpg",
+    "references": [
+      {"path": "ref/master.png", "role": "reference_image"}
+    ]
+  },
+  {
+    "id": "B01",
+    "prompt_file": "prompts/B01_video.txt",
+    "duration": 5,
+    "resolution": "768P",
+    "ratio": "9:16",
+    "generate_audio": false,
+    "first_frame": "frames/B01.jpg",
+    "references": [
+      {"path": "ref/product.png", "role": "reference_image"}
+    ]
+  },
+  {
+    "id": "HW01",
+    "model": "happywan",
+    "prompt_file": "prompts/HW01_video.txt",
+    "duration": 6,
+    "resolution": "480p",
+    "ratio": "9:16",
+    "generate_audio": true,
+    "generate_tail_frame": true,
+    "first_frame": "frames/HW01.png"
+  }
+]

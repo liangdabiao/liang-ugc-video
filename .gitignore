@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 即梦画布状态（每个项目一个，含 projectId）
+.dreamina_canvas
+
+# 生成中间产物（不入库）
+clips/
+frames/
+ref/
+review/
+final/
+prompts/
+jobs/*_results.json
+*.bak
+*.tmp.mp4
+
+# 系统
+.DS_Store
+Thumbs.db
+*.log
