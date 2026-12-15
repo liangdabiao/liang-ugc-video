@@ -40,7 +40,7 @@ python <skill>/scripts/review_sheet.py clips clips/ --out review/ --master ref/m
 
 ---
 
-## 三条铁律
+## 四条铁律
 
 **① 生图决定视频的上限。**
 首帧里的手是畸形的，视频里的手就是畸形的；首帧里的假发上长着一张脸，视频里就会一直带着。视频模型只会照着首帧继续生成，不会自动修好。**首帧不过审，绝不进第 6 步。**
@@ -57,6 +57,9 @@ no fused or merged fingers, no extra fingers, no hand passing through the hair
 ```
 
 并要求手离镜头远一点、指头清晰可读。一次多出几张让用户挑，不要凑合。
+
+**④ 可见手数量是首帧定死的契约。**
+自拍镜头里举手机的那只手全程在画外，画面里能看见几只手，首帧有几只就是几只。视频中途凭空多出一只手——最典型的是一只手抓着产品、另一只手从画面边缘伸进来抚产品——就是穿帮，哪怕多出来那只手指完全正常。视频提示词里写死手数量，把每个动作绑定到那只可见的手，删掉 `her fingers` 这类无归属的动作词（模型会为它另造一只手），也删掉 `no sudden hand disappearing or popping into existence` 这类反向暗示。审片时**逐帧数手**，不只是看手长什么样。
 
 ---
 
