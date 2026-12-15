@@ -105,13 +105,39 @@ change, no shrinking or growing, no wig suddenly appearing on a head, no face ev
 appearing on the product.
 ```
 
-**动作链**——三拍，比案例 1 短，因为要留出说话时间：
+**双手分工**——这一段有两只手（右手举着、左手抚过发丝），**必须把两只手的分工、进画路径、手腕连接写死**，否则模型会生成一只没有归属的漂浮手：
 
 ```
-She keeps the wig lifted at about chin height and slowly tilts it a little further
-toward the lens so the camera can see the curls and the shine, then gently runs her
-fingers down the length of the hair to show the wave pattern, then holds it steady
-again. Her eyes stay on the lens the whole time.
+SHE IS SHOWING THE PRODUCT WITH BOTH HANDS — the exact assignment, and the two hands
+must never swap roles:
+- HER RIGHT HAND is the gripping hand. It is already visible in the first frame, at the
+  upper-left of the picture, fingers hooked over the top edge of the wig cap. This hand
+  grips the wig and holds it up for the entire video. It never lets go, and it never
+  travels down the hair.
+- HER LEFT HAND is the stroking hand. This is her other hand, and it comes up from the
+  bottom-left corner of the picture. Her left wrist, her left forearm and the cuff of
+  the cream sweater sleeve are clearly visible where the hand enters the frame — the
+  hand is always attached to her arm, never a detached hand floating in the picture
+  with no wrist.
+```
+
+**动作链**——拆成三拍并带时间点：
+
+```
+The action is one continuous take in three beats:
+BEAT 1 (0-2 s) — she holds the wig up beside her face with her right hand, the INSIDE
+of the wig facing the camera. She tilts her head slightly toward the wig and smiles at
+the lens while she talks.
+BEAT 2 (2-4.5 s) — her LEFT hand rises into the frame from the bottom-left corner, palm
+facing the hair, fingers spread wide. Her fingertips land on the hanging waves just
+below her right hand and glide slowly down the length of the hair, following the S-wave
+pattern from mid-length to the very tips, so the camera sees the wave pattern and the
+shine travel down the strands under her fingers. Her right hand keeps gripping the top
+of the wig the entire time and never lets go.
+BEAT 3 (4.5-6 s) — her left hand eases back up along the hair and drops back out of the
+bottom-left corner of the frame. Her right hand is still holding the wig up in exactly
+the same position as in the first frame, and she holds it steady, looking into the lens
+as she finishes the line.
 ```
 
 **台词**——直播带货的语气，快语速、热情、有说服力：
@@ -121,13 +147,17 @@ again. Her eyes stay on the lens the whole time.
 wearing it right now. Link in my bio."
 ```
 
-**手部约束**——两只手都出现在画面里（右手举着、左手抚过发丝），约束照写：
+**手部约束**——两只手的解剖都约束，另外写明**全程只有这两只手**：
 
 ```
-exactly five clearly separated fingers on the visible hand, natural finger lengths and
-joints, thumb on the correct side, no fused or merged fingers, no extra fingers, no
-missing fingers, no hand passing through the hair, and no sudden hand disappearing or
-popping into existence
+TWO HANDS ONLY — exactly two hands exist in this video, the right gripping hand and the
+left stroking hand, and both are anatomically correct. No third hand. No duplicate of
+either hand. No extra fingers, no missing fingers, no fused or merged fingers, no
+twisted fingers. The left hand is always visibly connected to her left wrist and forearm
+and the cream sweater sleeve, and it never appears out of nowhere — it slides in from
+the bottom-left corner as one connected unit and slides back out the same way. The
+right hand keeps its grip on the top edge of the wig cap from the first frame to the
+last frame.
 ```
 
 完整提示词见 [`../templates/prompts/TVC02_video_example.txt`](../templates/prompts/TVC02_video_example.txt)。
@@ -164,14 +194,13 @@ python scripts/gen_video.py jobs_tvc02.json clips/ --poll 8
 | 服装场景不换 | ✅ 奶白方领针织衫 + 黑牛仔裤 + 咖啡店 + 拿铁 + 可颂全程一致 |
 | 商品无假人脸 | ✅ 全程空发套，深色蕾丝内衬朝镜头，无假人头、无脸 |
 | 商品形态不变 | ✅ 深棕同色同光泽同卷度同发长，未变形、未变色、未缩小 |
-| 动作链完整 | ✅ 举起 → 倾展示 → 左手抚过发丝 → 回正，连贯无瞬移 |
-| 右手解剖 | ✅ 放大 0.3s / 2.0s / 4.6s：握姿自然，指节清晰，甲面完整，无多指粘连 |
-| 左手解剖 | ✅ 放大 2.6s：五指分明、关节正常、指尖轻贴发丝，无穿模 |
+| 动作链完整 | ✅ 举起 → 倾展示 → 左手抚过发丝 → 左手退出、右手保持，连贯无瞬移 |
+| 右手解剖 | ✅ 放大 4.0s：五指分明、指节清晰、甲面完整、无多指粘连，全程握姿不变 |
+| 左手解剖 | ✅ 放大 3.8s / 4.2s：五指张开、拇指在正确一侧、指尖贴发丝、无穿模 |
+| **每只手都有归属** | ✅ 左手 3.8s 从左下角进入，**手腕 + 前臂 + 奶白袖口清晰可见**，4.8s 原路退出；全程只有右手 + 左手这两只手，无第三只、无漂浮手、无角色对调 |
 | 视线 | ✅ 全程看镜头 |
-| 音轨 | ✅ AAC，mean -21.7dB / max -5.6dB，有人声台词 |
+| 音轨 | ✅ AAC，mean -23.5dB / max -7.5dB，有人声台词 |
 | 无字幕 | ✅ |
-
-**已知小瑕疵**：左手在 2.2s 前后从画外伸入（提示词写了「另一只手出画」），但动作自然、观感像真实手势。
 
 ## 成本
 

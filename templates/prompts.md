@@ -61,6 +61,47 @@ HAND CORRECTNESS — critical: the visible hand must be anatomically correct: ex
 2. **让手离镜头远一点**：`held slightly away from the camera`，指头有空间就不会糊成一团。
 3. **一次多出几张让用户挑**。手是概率问题，重抽比重写提示词快。
 
+### 双手动作要写死分工
+
+产品讲解最常见的镜头是**一手举产品、一手抚摸发丝或比划**。这种双手镜头必须把手写清楚，否则模型会生成一只**没有归属的手**——从画面边缘飘进来，五根手指解剖完全正确，却找不到它属于谁，看一眼就是穿帮。
+
+四条缺一不可：
+
+| # | 要写清 | 写法示例 |
+|---|---|---|
+| 1 | **哪只手在干什么** | `HER RIGHT HAND is the gripping hand…` / `HER LEFT HAND is the stroking hand…` |
+| 2 | **从画面哪里进来、往哪里退** | `it rises into the frame from the bottom-left corner` / `it drops back out of the bottom-left corner` |
+| 3 | **手腕、前臂、袖口可见** | `Her left wrist, her left forearm and the cuff of the sweater sleeve are clearly visible where the hand enters the frame — never a detached hand floating with no wrist` |
+| 4 | **两只手不许互换角色** | `the two hands must never swap roles` / `the right hand keeps its grip from the first frame to the last` |
+
+完整示例：
+
+```
+SHE IS SHOWING THE PRODUCT WITH BOTH HANDS — the exact assignment, and the two hands must never swap roles:
+- HER RIGHT HAND is the gripping hand. It is already visible in the first frame, at the upper-left of the picture, fingers hooked over the top edge of the wig cap. This hand grips the wig and holds it up for the entire video. It never lets go, and it never travels down the hair.
+- HER LEFT HAND is the stroking hand. This is her other hand, and it comes up from the bottom-left corner of the picture. Her left wrist, her left forearm and the cuff of the cream sweater sleeve are clearly visible where the hand enters the frame — the hand is always attached to her arm, never a detached hand floating in the picture with no wrist.
+```
+
+**动作词必须带归属。** 同一个动作，写法不同结果完全不同：
+
+| 写法 | 结果 |
+|---|---|
+| `then gently runs her fingers down the hair` | ❌ 「her fingers」无归属，模型分不清是哪只手，就**自己造一只** |
+| `her LEFT hand rises from the bottom-left corner and its fingertips glide down the hanging waves` | ✅ 明确是谁、从哪来、做什么 |
+
+**别写反向暗示的句子。** `no sudden hand disappearing or popping into existence` 这类措辞等于告诉模型「手会凭空出现」，反而把它往这个方向引。
+
+**把动作拆成带时间点的节拍。** 6 秒视频写成三段，模型对节奏的把握明显更稳：
+
+```
+The action is one continuous take in three beats:
+BEAT 1 (0-2 s) — 她右手举起假发，内衬朝镜头，微微歪头看镜头。
+BEAT 2 (2-4.5 s) — 左手从左下角升起，掌心朝发，五指张开，指尖落在右手下方的发绺上，沿 S 形波浪慢慢向下捋到发梢，让光顺着发丝走。右手全程不松手。
+BEAT 3 (4.5-6 s) — 左手沿发丝回到上方，从左下角退出画面。右手仍保持和首帧完全一样的位置，她看着镜头把话说完。
+```
+
+**审片对应检查项**：逐帧确认每只手都有归属——能从画面里指出它连着哪条手臂、属于谁。多一只、换一只手、或出现没有手腕的漂浮手，都算不合格。
+
 ### 商品参考图带假人脸时，在提示词里隔离
 
 商品图如果是假人模特头戴着的，模型会把假人的脸一起搬进结果（产品上会长出一张脸）。
@@ -153,7 +194,7 @@ The whole video is one continuous action: <动作 1>, <动作 2>, <动作 3>, <�
 
 Her face stays the same person throughout — <写死外貌：脸型、肤色、唇形、眉形、瞳色>. Her expression shifts naturally with the action: <起始表情>, <中间表情>, <结束表情>.
 
-CRITICAL — her hands must stay anatomically correct for the entire video: exactly five clearly separated fingers on each hand, natural finger lengths and joints, thumb on the correct side, no fused or merged fingers, no extra fingers, no hand passing through the <物体>, and no sudden hand disappearing or popping into existence. The hands move continuously and smoothly with the action, never teleporting between poses.
+CRITICAL — her hands must stay anatomically correct for the entire video: exactly five clearly separated fingers on each hand, natural finger lengths and joints, thumb on the correct side, no fused or merged fingers, no extra fingers, no hand passing through the <物体>. Both hands stay continuously connected to her arms throughout, moving as one continuous gesture, never teleporting between poses.
 
 She speaks while <动作>, lips perfectly synced to the words, in a fast excited American accent:
 "<台词>"

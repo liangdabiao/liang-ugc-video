@@ -129,8 +129,8 @@ warm American accent:
 ```
 exactly five clearly separated fingers on each hand, natural finger lengths and
 knuckles, thumb on the correct side, no fused or merged fingers, no extra fingers,
-no hand passing through the wig or her own hair, and no sudden hand disappearing
-or popping into existence
+no hand passing through the wig or her own hair. Both hands stay continuously
+connected to her arms, moving as one continuous gesture, never teleporting between poses.
 ```
 
 模板见 `templates/prompts/TVC01_video_example.txt`。

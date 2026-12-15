@@ -6,11 +6,11 @@
 | `TVC01_firstframe.jpg` | 视频首帧（apiz gpt-image-2.6-flare i2i 产物） | 207 KB |
 | `TVC01_grid12.jpg` | 成片抽 12 帧网格 | 118 KB |
 | `TVC01_hands.png` | 手部放大核验图 | 396 KB |
-| `TVC02.mp4` | 同一批素材 → 举着商品讲的直播式口播（案例 2） | 316 KB |
+| `TVC02.mp4` | 同一批素材 → 举着商品讲的直播式口播（案例 2） | 319 KB |
 | `TVC02_firstframe.jpg` | 视频首帧（举着空发套，内衬朝镜头） | 214 KB |
 | `TVC02_grid12.jpg` | 成片抽 12 帧网格 | 115 KB |
-| `TVC02_hand_right.png` | 右手（举假发）放大核验图 | 435 KB |
-| `TVC02_hand_left.png` | 左手（抚发丝）放大核验图 | 478 KB |
+| `TVC02_hand_right.png` | 右手（举假发）放大核验图 | 513 KB |
+| `TVC02_hand_left.png` | 左手（抚发丝）放大核验图 | 543 KB |
 | `workflow.png` | 流程图（README 用） | 100 KB |
 | `principle.png` | 工作原理图（README 用） | 102 KB |
 
@@ -54,10 +54,12 @@
 
 ![右手放大](TVC02_hand_right.png)
 
-右手（举起假发）放大核验：握姿自然，指节清晰，甲面完整，无多指粘连。
+右手（举起假发）放大核验：五指分明、握姿自然，指节清晰，甲面完整，无多指粘连。
 
 ![左手放大](TVC02_hand_left.png)
 
-左手（抚过发丝）放大核验：五指分明、关节正常、指尖轻贴发丝、无穿模。
+左手（抚过发丝）放大核验：五指张开、拇指在正确一侧、指尖贴发丝、无穿模，**手腕连着前臂和奶白袖口**，从画面左下角进入、原路退出。
+
+**双手分工是这条的关键**：右手全程抓假发上缘不松手，左手 3.8s 进画抚过发丝、4.8s 退出，全程只有这两只手，没有漂浮手、没有角色对调。
 
 完整参数、命令与审片清单见 [`../cases/case-02-live-commerce-product-pitch.md`](../cases/case-02-live-commerce-product-pitch.md)。
