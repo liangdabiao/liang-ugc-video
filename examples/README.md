@@ -6,8 +6,10 @@
 | `TVC01_firstframe.jpg` | 视频首帧（apiz gpt-image-2.6-flare i2i 产物） | 207 KB |
 | `TVC01_grid12.jpg` | 成片抽 12 帧网格 | 118 KB |
 | `TVC01_hands.png` | 手部放大核验图 | 396 KB |
+| `workflow.png` | 8 步流程图（README 用） | 92 KB |
+| `principle.png` | 工作原理图（README 用） | 103 KB |
 
-视频已压到 400 KB 以内，可直接在 GitHub 上预览。压缩脚本：[`../scripts/compress.py`](../scripts/compress.py)。
+视频已压到 400 KB 以内，可直接在 GitHub 上预览。压缩脚本：[`../scripts/compress.py`](../scripts/compress.py)。流程图与原理图由 [`../scripts/make_readme_figures.py`](../scripts/make_readme_figures.py) 生成（`python scripts/make_readme_figures.py`）。
 
 ## `TVC01.mp4`
 
