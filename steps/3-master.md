@@ -18,9 +18,20 @@
 
 一条视频有几个人物，就做几张母图，分别命名，比如 `master_a.png`、`master_b.png`。
 
-## 2. 生成（路线 A：用即梦生成母图）
+## 2. 生成（路线 A：生图通道）
 
-即梦 Seedream 5.5，**只用文字提示词，不传参考图**，这样出来的才是一张新的脸。比例 `9:16`，清晰度 `1.5K`。
+生图两个通道都可以，质量优先用 apiz，成本优先用即梦。完整参数见 [`../references/image-backends.md`](../references/image-backends.md)。
+
+**apiz `gpt-image-2.6-flare`**（约 30 积分/张，多图参考稳）：
+
+```bash
+python <skill>/scripts/gen_image_apiz.py \
+  --prompt-file ref/master_prompt.txt \
+  --aspect-ratio 9:16 --size 1K --quality high \
+  -o ref/master.png
+```
+
+**即梦 Seedream 5.5**（约 4 积分/张，出图快）：
 
 ```bash
 python <skill>/scripts/gen_image_jimeng.py \
@@ -30,9 +41,9 @@ python <skill>/scripts/gen_image_jimeng.py \
   -o ref/master.png
 ```
 
-会存成 `master_1.png` 到 `master_3.png`。每张约 4 即梦积分，出 3 张约 12 积分。提交前告诉用户这个数。
+母图是纯文字生成（不传参考图），这样出来的才是一张新的脸。用即梦时会存成 `master_1.png` 到 `master_3.png`，每张约 4 即梦积分，出 3 张约 12 积分。提交前告诉用户这个数。
 
-**也可以手动**：把 `ref/master_prompt.txt` 给用户，让他去即梦网页版生成 2 到 3 张，提醒他选竖版 9:16。生成好的图放进 `ref/`。
+**也可以手动**：把 `ref/master_prompt.txt` 给用户，让他去即梦网页版或 apiz 网页端生成 2 到 3 张，提醒他选竖版 9:16。生成好的图放进 `ref/`。
 
 几张图并排给用户看，说一下你觉得哪张最自然、为什么。用户选定后复制成 `ref/master.png`。
 
@@ -50,7 +61,16 @@ python <skill>/scripts/gen_image_jimeng.py \
 
 让用户准备一张白底图，或者包装文字清楚的照片，存成 `ref/product.png`。包装正反面都重要的，两面都要。检查：文字清楚、没有镜像、颜色准确。
 
-没有的话，用即梦生成一张干净的棚拍产品图：
+**商品图里有假人模特头的话，先做一张去掉人脸的干净版本再当参考。** 否则模型会把假人的脸一起搬进结果（产品上会长出一张脸）。用 apiz 的编辑能力处理：
+
+```bash
+python <skill>/scripts/gen_image_apiz.py \
+  --prompt-file prompts/product_clean.txt \
+  -r ref/product_raw.png \
+  -o ref/product.png --aspect-ratio 9:16 --size 1K --quality high
+```
+
+没有现成产品图的话，用生图通道生成一张干净的棚拍产品图：
 
 ```bash
 python <skill>/scripts/gen_image_jimeng.py \

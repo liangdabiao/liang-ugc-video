@@ -8,14 +8,17 @@ venv/
 # 即梦画布状态（每个项目一个，含 projectId）
 .dreamina_canvas
 
-# 生成中间产物（不入库）
-clips/
-frames/
-ref/
-review/
-final/
-prompts/
-jobs/*_results.json
+# 用户项目里的生成中间产物（不入库）
+# 注意用 / 锚定在根，避免误伤 templates/prompts/、examples/ 等
+/clips/
+/frames/
+/ref/
+/review/
+/final/
+/prompts/
+/jobs/*_results.json
+
+# 备份与临时文件
 *.bak
 *.tmp.mp4
 

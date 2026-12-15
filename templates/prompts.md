@@ -1,12 +1,14 @@
 # 提示词模板
 
-`<尖括号>` 里的内容换成用户自己的。人称（she / he）、口音、场景都按用户的人设改。每个模板后面附一个例子，例子来自作者做过的一条芒果味电解质冲饮视频，只用来说明写法。
+`<尖括号>` 里的内容换成用户自己的。人称（she / he）、口音、场景都按用户的人设改。
 
 **三条硬约束**：
 
-1. **即梦生图提示词不超过 5000 字符**（建议 2000 内）。给视频模型的提示词没有这个限制。
-2. **编号约定**：第 5 步即梦生图的参考图按 `-r` 传入顺序编号——`<Picture 1>` = 母图（人物），`<Picture 2>` = 产品图。第 6 步视频的参考图按 `references` 数组顺序编号——图片1 = 母图，图片2 = 产品图；首帧和尾帧排在参考图后面，用「首帧」「尾帧」称呼，不要用编号。
-3. **提示词里的服装和场景必须和首帧一致。** 首帧穿了灰 T 恤，提示词就不能写针织衫；首帧是白厨房，提示词就不能写木色橱柜。两者打架时，视频会在一两秒后硬切——人物换衣服、背景换房间，断得很明显。对不上就先改提示词，别指望模型自己调和。
+1. **生图提示词不超过 5000 字符**（建议 2000 内）。给视频模型的提示词没有这个限制。
+2. **编号约定**：生图参考图按 `-r` 传入顺序编号——`<Picture 1>` = 母图（人物），`<Picture 2>` = 产品图。第 6 步视频的参考图按 `references` 数组顺序编号——图片1 = 母图，图片2 = 产品图；首帧和尾帧排在参考图后面，用「首帧」「尾帧」称呼，不要用编号。
+3. **提示词里的服装和场景必须和首帧一致。** 首帧穿了灰 T 恤，提示词就不能写针织衫；首帧是白厨房，提示词就不能写木色橱柜。两者打架时，视频会在一两秒后硬切。对不上就先改提示词，别指望模型自己调和。
+
+**两个生图通道的引用写法不一样**：即梦用 `<Picture 1>` 这样的显式引用最稳；apiz GPT Image 2.6 Flare 用「the first reference image」「the second reference image」这类自然语言指代。
 
 ## 母图调整
 
@@ -19,11 +21,11 @@
   例：`She wears a simple pale cream ribbed cotton tank top sitting naturally across her collarbone.`
 - **场景**：把背景描述换成视频场景，保留原图的光线方向和一两样特色物件：
   `Behind <her/him>, <保留的物件，比如 bright window light through white horizontal blinds>; <新场景的描述，比如 the soft-focus edge of a lived-in home kitchen corner with plain white cabinets and a small potted plant>.`
-- **换脸**：把五官描述改成另一组特征（换脸型、眉形、眼睛颜色、发色深浅），同时删掉任何会让人联想到原图本人的细节。生成母图时只用文字（`t2i`），不传参考图。
+- **换脸**：把五官描述改成另一组特征（换脸型、眉形、眼睛颜色、发色深浅），同时删掉任何会让人联想到原图本人的细节。生成母图时只用文字，不传参考图。
 
 最后确认提示词结尾是 `Final image in vertical 9:16 format.`
 
-## 首帧（即梦 i2i，多图参考）
+## 首帧（i2i，多图参考）
 
 ### A-roll 首帧（参考图：`<Picture 1>` = 母图，`<Picture 2>` = 产品图）
 
@@ -33,11 +35,19 @@ Use <Picture 1> as the exact same <woman/man> — identical face, eye color, eye
 
 例：`Change only: she lifts an open, unbranded glass jar of sea moss gel at chest height, about 20 cm from her face, in the same sunlit kitchen with white blinds.`
 
-**注意**：用 `<Picture 1>` 这样的显式引用，不要只写「the first reference image」——即梦对 `<Picture N>` 的识别最稳。
+### 首帧提示词的三段式结构
+
+首帧是整个链路里最关键的一张图，提示词按三段写：
+
+1. **锁死要保留的**——脸、五官、肤色、妆容、唇色、耳环、上衣、裤子、场景环境、桌面道具、构图、比例。写「keep the exact same …」。
+2. **写清唯一的关键变化**——这一张和母图差在哪，只写一处。
+3. **写死手部状态和表情**——手在画面里就写清有几只、在做什么、五指分明；表情写正向、放松的描述。
+
+完整实例见 [`../templates/prompts/TVC01_frame_example.txt`](prompts/TVC01_frame_example.txt)。
 
 ### 手部约束（首帧里有手就一定要加）
 
-生图模型画手最容易翻车（指头粘连、多一根、手指穿过产品）。**首帧手畸形，视频模型救不回来**——它只会照着错的手继续生成错的手，还会越动越离谱。所以手部约束必须写在生图提示词里。
+**首帧手畸形，视频模型救不回来**——它只会照着错的手继续生成错的手，还会越动越离谱。所以手部约束必须写在生图提示词里。
 
 在首帧提示词末尾追加这段：
 
@@ -49,9 +59,19 @@ HAND CORRECTNESS — critical: the visible hand must be anatomically correct: ex
 
 1. **写清握持部位**：`gripping the top edge of the wig cap with one hand`，别只说 `holding it`。
 2. **让手离镜头远一点**：`held slightly away from the camera`，指头有空间就不会糊成一团。
-3. **一次多出几张**：`-n 3`，并排给用户挑。手是概率问题，重抽比重写提示词快。
+3. **一次多出几张让用户挑**。手是概率问题，重抽比重写提示词快。
 
-参考实例见 `cases/case-01-happywan-wig.md`。
+### 商品参考图要先去掉人脸
+
+商品图如果是假人模特头戴着的，模型会把假人的脸一起搬进结果（产品上会长出一张脸）。**先做一张干净版本再当参考**：
+
+```
+Edit this product photo: remove the mannequin head and the mannequin's face completely.
+Delete every trace of the mannequin — no face, no eyes, no skin, no neck, no shoulders,
+no chest, no background lettering, no watermark. What must remain is ONLY the product
+itself, shown against a plain background. The result must look like a standalone
+product photo, nothing more.
+```
 
 ### 动作的后一张（参考图：前一张首帧）
 
@@ -114,15 +134,20 @@ She speaks while <动作>, lips perfectly synced to the words, in a fast excited
 Locked-off static camera, no zoom, no camera movement, consistent natural <光线> throughout. No captions, no on-screen text, no background music.
 ```
 
-**实测样例（假发戴上）**：
+**动作链样例（单首帧 · 摸头发介绍）**：
 
 ```
-The whole video is one continuous action: she lifts the black curly wig up from beside her face, swings it over the top of her head, pulls it down onto her scalp with both hands, then presses and smooths the front hairline with her fingertips so the lace melts into her own hairline. She pats and fluffs the curls on both sides, then lowers her hands out of frame. The wig ends up worn properly, dense black curls falling past her shoulders, a natural middle part, and a clean believable hairline that looks like her own scalp — no band, no strip of fabric, no visible edge.
+The whole video is one continuous action: while speaking she raises her right hand
+up to the side of her head, runs her fingers through the curls at her temple,
+slides her hand down through the length of the waves past her shoulder, lightly
+fluffs and pats the curls on the opposite side, then brings both hands up to tuck
+a few curls behind her ear and finishes by stroking the top of the wig once from
+the crown forward so the side part stays neat.
 ```
 
 **四个容易漏的点**：
 
-1. **动作链要写到 3–5 步**，每步都是具体动词（举起 / 甩过头顶 / 拉下来 / 抹发际线 / 拨卷发）。只写一个动作，模型会把其余全跳过去。
+1. **动作链要写到 3–5 步**，每步都是具体动词。只写一个动作，模型会把其余全跳过去。
 2. **手部解剖整段都要约束**——过程镜头里手出现得多，畸形概率比静态首帧高得多。
 3. **首尾帧两张都要审**，尾帧的手也一样查 5 指。
 4. **HappyWan 走这个模式不能传 `references`**（首尾帧与参考素材互斥），人物一致性靠尾帧由首帧 i2i 派生 + 提示词写死外貌。

@@ -17,9 +17,21 @@
 
 每张首帧的提示词存进 `prompts/<段号>_frame.txt`。
 
-## 2. 生成（即梦 i2i）
+## 2. 生成（i2i 多图参考）
 
-先告诉用户这批要出几张（每张约 4 即梦积分），确认后逐段执行：
+先告诉用户这批要出几张（apiz 约 30 积分/张，即梦约 4 积分/张），确认后逐段执行。
+
+**apiz `gpt-image-2.6-flare`**（质量优先）：
+
+```bash
+python <skill>/scripts/gen_image_apiz.py \
+  --prompt-file prompts/A01_frame.txt \
+  -r ref/master.png -r ref/product.png \
+  --aspect-ratio 9:16 --size 1K --quality high \
+  -o frames/A01.png
+```
+
+**即梦 Seedream 5.5**（成本优先）：
 
 ```bash
 python <skill>/scripts/gen_image_jimeng.py \
@@ -29,9 +41,9 @@ python <skill>/scripts/gen_image_jimeng.py \
   -o frames/A01.png
 ```
 
-`-r` 可以写多次，顺序就是提示词里 `<Picture 1>`、`<Picture 2>` 的顺序。参考图最多 10 张。
+`-r` 可以写多次，顺序就是提示词里「第一张参考图」「第二张参考图」的顺序（apiz 最多 16 张，即梦最多 10 张）。完整参数见 [`../references/image-backends.md`](../references/image-backends.md)。
 
-**也可以手动**：把提示词和要上传的参考图告诉用户，让他在即梦里生成，选竖版 9:16。生成好的图存成 `frames/<段号>.png`。
+**也可以手动**：把提示词和要上传的参考图告诉用户，让他在生图平台生成，选竖版 9:16。生成好的图存成 `frames/<段号>.png`。
 
 ## 3. 素材路线（用户自带照片）
 
